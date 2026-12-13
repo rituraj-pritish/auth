@@ -1,0 +1,23 @@
+{
+  "name": "auth",
+  "version": "0.0.1",
+  "description": "authentication service ",
+  "keywords": [
+    "authentication"
+  ],
+  "homepage": "https://github.com/rituraj-pritish/auth#readme",
+  "bugs": {
+    "url": "https://github.com/rituraj-pritish/auth/issues"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/rituraj-pritish/auth.git"
+  },
+  "license": "ISC",
+  "author": "RP",
+  "type": "module",
+  "main": "main.sh",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  }
+}
