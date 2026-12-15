@@ -171,7 +171,7 @@ async function main() {
   try {
     // Register application
     if (OPTIONS.REGISTER.includes(Object.keys(parsed.options)?.[0])) {
-      const res = await fetch('http://localhost:8000', {
+      const res = await fetch('http://localhost:8000/register', {
         method: 'post',
         headers: {
           'Content-Type': 'application/json'
@@ -194,9 +194,6 @@ async function main() {
 
   } catch (error) {
     console.error(`Fatal error: ${error.message}`);
-    if (verbose) {
-      console.error(error.stack);
-    }
     process.exit(2);
   }
 }
