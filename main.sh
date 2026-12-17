@@ -19,7 +19,7 @@ const showHelp = () => {
     -r, --register          Register your application
 
     Examples:
-    auth -r 'Application Name'
+    auth -r 'Application Name' 'associated email'
   `;
   console.log(help.trim());
 }
@@ -40,6 +40,8 @@ function validate(parsed) {
     const option = Object.keys(options)[0]
     const isShortHand = option.length === 1
     errors.push(`Error: Invalid option ${isShortHand ? '-' : '--'}${option}`)
+  } else if(OPTIONS.REGISTER.includes(Object.keys(parsed.options)?.[0]) && (positional.length === 0 || !/^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/i.test(positional[0]))) {
+    errors.push(`Error: ${positional[0]} is not a valid email`)
   }
 
   return errors;
@@ -177,15 +179,20 @@ async function main() {
           'Content-Type': 'application/json'
         },
         body: JSON.stringify({
-          name: Object.values(parsed.options)[0]
+          name: Object.values(parsed.options)[0],
+          email: parsed.positional[0]
         })
       })
       const data = await res.json()
+      
+      if(!res.ok) throw data.error
 
       console.log(`
         App registered successfully
         id: ${data.id}
-        save this id as a secret
+        email: ${parsed.positional}
+        copy and keep the id, it will be used for making requests
+        this message will not be displayed again.
       `)
       process.exit(0);
     }

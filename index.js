@@ -1,7 +1,7 @@
 const http = require('node:http')
 
 const { addApplication, insert, select } = require('./dbms.js')
-const { validateEmail, validatePassword } = require('./utils.js')
+const { validateEmail, validatePassword, getHash, compareHash } = require('./utils.js')
 
 const server = http.createServer()
 
@@ -25,8 +25,14 @@ server.on('request', (req, res) => {
     req.on('data', (chunk) => chunks.push(chunk));
     req.on('end', async () => {
       const body = JSON.parse(Buffer.concat(chunks).toString());
-      const id =  await addApplication(body.name)
-      res.end(JSON.stringify({id}))
+
+      try {
+        const id =  await addApplication(body)
+        res.end(JSON.stringify({id}))
+      } catch (error) {
+        res.writeHead(400)
+        res.end(JSON.stringify({error}))
+      }
     });
   }
 
@@ -41,16 +47,18 @@ server.on('request', (req, res) => {
         validateEmail(body.email)
         validatePassword(body.password)
 
+        const passwordHash = getHash(body.password)
+
         const row = await insert(body.id, {
           email: body.email,
-          password: body.password
+          password: passwordHash
         })
 
         res.writeHead(200, headers)
-        res.end(JSON.stringify({data: {id: row.id}})) 
+        res.end(JSON.stringify({data: 'signup success'})) 
       } catch (error) {
         res.writeHead(400, headers)
-        res.end(JSON.stringify(error))
+        res.end(JSON.stringify({error}))
       }
     });
   }
@@ -74,15 +82,16 @@ server.on('request', (req, res) => {
           }
         }
 
-        if(row.password !== body.password) {
+        if(compareHash(body.password, row.password)) {
           throw {
             message: 'Wrong Credentials'
           }
         }
-        res.end(JSON.stringify({data: {id: row.id}}))
+
+        res.end(JSON.stringify({data: 'signin success'}))
       } catch (error) {
         res.writeHead(400, headers)
-        res.end(JSON.stringify(error))
+        res.end(JSON.stringify({error}))
       }
     });
   }

@@ -1,15 +1,27 @@
 const fs = require('fs/promises')
+const crypto = require('node:crypto')
 
-const addApplication = async appName => {
+const addApplication = async details => {
   const raw = await fs.readFile('./db.json', 'utf-8');
-  const data = JSON.parse(raw || {
-    applications: []
-  });
+  const data = JSON.parse(raw);
 
-  const id = data.applications.length + 1
-  data.applications = [...data.applications, {
+  const doesEmailAlreadyExist = (data.applications || [])
+    .find(({email}) => email === details.email)
+
+  if(doesEmailAlreadyExist) {
+    throw {
+      message: 'Email already associated with an application'
+    }
+  }
+
+  const id = crypto.randomUUID({
+    disableEntropyCache: true
+  })
+  
+  data.applications = [...(data.applications || []), {
     id,
-    name: appName
+    name: details.name,
+    email: details.email
   }]
   data[id] = []
 
