@@ -5,6 +5,7 @@ const addApplication = async details => {
   const raw = await fs.readFile('./db.json', 'utf-8');
   const data = JSON.parse(raw);
 
+  // todo: move this logic to route handler
   const doesEmailAlreadyExist = (data.applications || [])
     .find(({email}) => email === details.email)
 

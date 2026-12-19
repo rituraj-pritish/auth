@@ -1,3 +1,5 @@
+const crypto = require('node:crypto')
+
 const ERROR_MESSAGE_PROPERTY = 'message'
 const ERROR_FIELD_PROPERTY = 'field'
 
