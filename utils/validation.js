@@ -1,5 +1,3 @@
-const crypto = require('node:crypto')
-
 const ERROR_MESSAGE_PROPERTY = 'message'
 const ERROR_FIELD_PROPERTY = 'field'
 
@@ -50,18 +48,8 @@ function validatePassword(password) {
   hasMinLength(password, 8, 'password')
 }
 
-function getHash(data) {
-  const HASH_ALGORITHM = 'sha-256'
-  return crypto.hash(HASH_ALGORITHM, data)
-}
-
-function compareHash(data, hash) {
-  return getHash(data) === hash;
-}
-
 module.exports = {
+  isEmpty,
   validateEmail,
   validatePassword,
-  getHash,
-  compareHash
 }

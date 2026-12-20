@@ -18,10 +18,16 @@
   "type": "commonjs",
   "main": "index.js",
   "scripts": {
-    "dev": "node --env-file=.env index",
+    "dev": "node --env-file=.env --watch index",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "bin": {
     "auth": "./main.sh"
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "@stylistic/eslint-plugin": "^6.1.0",
+    "eslint": "^10.17.0",
+    "globals": "^17.15.0"
   }
 }
