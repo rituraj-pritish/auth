@@ -19,7 +19,7 @@
   "main": "index.js",
   "scripts": {
     "dev": "node --env-file=.env --watch index",
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "node --test"
   },
   "bin": {
     "auth": "./main.sh"

@@ -6,7 +6,7 @@ const parseBody = req => new Promise((resolve, reject) => {
   const chunks = [];
   req.on('data', (chunk) => chunks.push(chunk));
   req.on('end', () => {
-    if(chunks.length > 0) {
+    if(chunks.length > 0) {      
       const body = JSON.parse(Buffer.concat(chunks).toString());
       resolve(body)
     } else {
@@ -18,7 +18,24 @@ const parseBody = req => new Promise((resolve, reject) => {
 
 const server = () => {
   const routes = []
-  const app = {}
+
+  const handler = async (req, res) => {
+    try {
+      req.body = await parseBody(req)
+
+      const matchedRoute = routes.find(route => {
+        if(req.method === 'OPTIONS' && route.method === 'OPTIONS') return route
+        if(route.method === req.method && route.route === req.url) return route
+      })
+
+      await matchedRoute.handler(req, res)
+    } catch {
+      res.statusCode = 404
+      res.end()
+    }
+  }
+
+  const app = http.createServer(handler)
 
   METHODS.forEach(method => {
     app[method.toLowerCase()] = (route, handler) => {
@@ -29,21 +46,6 @@ const server = () => {
       })
     }
   })
-
-  app.handle = async (req, res) => {
-    req.body = await parseBody(req)
-
-    const matchedRoute = routes.find(route => {
-      if(req.method === 'OPTIONS' && route.method === 'OPTIONS') return route
-      if(route.method === req.method && route.route === req.url) return route
-    })
-    await matchedRoute.handler(req, res)
-  }
-
-  app.listen = (port, cb) => {
-    const ser = http.createServer(app.handle)
-    return ser.listen(port, cb)
-  }
 
   return app
 }
