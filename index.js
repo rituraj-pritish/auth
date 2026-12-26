@@ -3,7 +3,7 @@ const { validateEmail, validatePassword, isEmpty } = require('./utils/validation
 const { getHash, compareHash } = require('./utils/hash.js')
 const { createToken, ACCESS_TOKEN_SECRET, ACCESS_TOKEN_EXPIRATION_TIME, REFRESH_TOKEN_EXPIRATION_TIME, REFRESH_TOKEN_SECRET, signToken, parsePayload } = require('./utils/token.js')
 
-const server = require('./server')
+const server = require('@khet/gadha')
 
 const app = server()
 
